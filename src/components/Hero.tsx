@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import HeroBackground from "./HeroBackground";
+
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -94,7 +94,7 @@ export default function Hero() {
 
   return (
     <header className="hero" id="top" ref={heroRef}>
-      <HeroBackground />
+      
       <div className="wrap hgrid">
         <div>
           <span className="badge">
