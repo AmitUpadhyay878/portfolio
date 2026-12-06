@@ -48,6 +48,10 @@ export default function HeroBackground() {
       texture.magFilter = THREE.LinearFilter;
       texture.generateMipmaps = false;
 
+      // Pre-initialize pulse wave arrays with Vector3 objects (shader expects 10)
+      const pulseWavesInit = Array.from({ length: 10 }, () => new THREE.Vector3(0, 0, 0));
+      const pulseAlphasInit = new Array(10).fill(0);
+
       // Create fullscreen quad with texture
       const geometry = new THREE.PlaneGeometry(2, 2);
       const material = new THREE.ShaderMaterial({
@@ -55,7 +59,8 @@ export default function HeroBackground() {
           uTexture: { value: texture },
           uTime: { value: 0 },
           uMouse: { value: new THREE.Vector2(0, 0) },
-          uPulseWaves: { value: [] },
+          uPulseWaves: { value: pulseWavesInit },
+          uPulseWavesAlpha: { value: pulseAlphasInit },
           uPulseCount: { value: 0 },
           uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
         },
@@ -160,21 +165,8 @@ export default function HeroBackground() {
             float n = fbm(distortedUV * 12.0 + uTime * 0.15) * 0.008;
             distortedUV += vec2(n, -n);
             
-            // Re-sample texture with distorted UV
-            vec4 color = texture2D(uTexture, distortedUV);
-            
-            // Add pulse glow
-            color.rgb += pulseGlow;
-            
-            // Vignette for depth
-            float vignette = 1.0 - distFromCenter * 0.4;
-            color.rgb *= vignette;
-            
-            // Subtle scanline effect
-            float scanlines = sin(uv.y * uResolution.y * 0.4 + uTime * 3.0) * 0.015;
-            color.rgb += scanlines;
-            
-            gl_FragColor = color;
+// Output only pulse glow (background is CSS layer)
+            gl_FragColor = vec4(pulseGlow, length(pulseGlow) > 0.01 ? 1.0 : 0.0);
           }
         `,
         transparent: true,
@@ -335,7 +327,8 @@ export default function HeroBackground() {
         width: "100%",
         height: "100%",
         pointerEvents: "none",
-        zIndex: 0,
+        zIndex: 1,
+        mixBlendMode: "screen",
       }}
     />
   );

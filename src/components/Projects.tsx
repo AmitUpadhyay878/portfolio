@@ -65,6 +65,7 @@ export default function Projects() {
           duration: 0.7,
           stagger: 0.1,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",
@@ -81,6 +82,7 @@ export default function Projects() {
           duration: 0.6,
           stagger: 0.1,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 70%",
@@ -97,6 +99,7 @@ export default function Projects() {
           duration: 0.8,
           delay: 0.2,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: {
             trigger: ".more",
             start: "top 85%",
