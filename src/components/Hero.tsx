@@ -21,6 +21,7 @@ export default function Hero() {
         y: 20,
         duration: 0.8,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".hero h1", {
@@ -29,6 +30,7 @@ export default function Hero() {
         duration: 1,
         delay: 0.15,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".hero .role", {
@@ -37,6 +39,7 @@ export default function Hero() {
         duration: 0.8,
         delay: 0.3,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".hero .lead", {
@@ -45,6 +48,7 @@ export default function Hero() {
         duration: 0.8,
         delay: 0.45,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".hero .cta > *", {
@@ -54,6 +58,7 @@ export default function Hero() {
         duration: 0.6,
         delay: 0.6,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".hero .stats > div", {
@@ -63,6 +68,7 @@ export default function Hero() {
         duration: 0.6,
         delay: 0.75,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       gsap.from(".term", {
@@ -71,6 +77,7 @@ export default function Hero() {
         duration: 1,
         delay: 0.5,
         ease: "power3.out",
+        immediateRender: false,
       });
 
       ScrollTrigger.create({
@@ -124,6 +131,17 @@ export default function Hero() {
               <b>MERN</b>
               <small>core stack</small>
             </div>
+          </div>
+
+          <div className="cta">
+            <a
+              href="/Amit_Upadhyay_MERNStack_Developer.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary opacity-100"
+            >
+             DOWNLOAD RESUME
+            </a>
           </div>
         </div>
 

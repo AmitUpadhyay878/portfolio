@@ -315,6 +315,12 @@ h2 span, h1 span {
   justify-content: space-between;
 }
 
+@media (max-width: 768px) {
+  .pimg {
+    height: 150px;
+  }
+}
+
 .sk footer em {
   font-style: normal;
   color: var(--color-accent2);
@@ -509,6 +515,13 @@ h2 span, h1 span {
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-top: 40px;
+}
+
+.ngrid .card {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .ngrid .card small {
@@ -718,6 +731,159 @@ h1 {
 .stats small {
   color: var(--color-muted);
   font-size: 13px;
+}
+
+/* --- Mobile First Enhancements --- */
+@media (max-width: 768px) {
+  .hgrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero {
+    padding: 48px 0 60px;
+  }
+  h1 {
+    font-size: clamp(36px, 8vw, 48px);
+  }
+  .role {
+    font-size: clamp(16px, 2.8vw, 22px);
+    margin-bottom: 16px;
+  }
+  .cta {
+    margin: 24px 0 28px;
+  }
+  .stats {
+    gap: 24px;
+  }
+  .stats b {
+    font-size: 28px;
+  }
+  .term pre {
+    font-size: 12px;
+    padding: 16px;
+  }
+  .more {
+    padding: 24px;
+  }
+  .more h3 {
+    font-size: 24px;
+  }
+  .more p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .more strong {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cards, .ngrid {
+    grid-template-columns: 1fr;
+  }
+  .sgrid {
+    grid-template-columns: 1fr;
+  }
+  .pimg {
+    height: 120px;
+  }
+  .lead {
+    font-size: 15px;
+  }
+  .about p.b {
+    max-width: 100%;
+    font-size: 15px;
+  }
+  .contact h2 {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+  .contact .lead {
+    font-size: 15px;
+  }
+  /* Navbar mobile adjustments */
+  .links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--color-bg);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-line);
+    align-items: flex-start;
+    display: none;
+  }
+  .links.open {
+    display: flex;
+  }
+  .burger {
+    display: block;
+  }
+}
+
+@media (max-width: 400px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  section {
+    padding: 64px 0;
+  }
+  .eyebrow {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(28px, 6vw, 38px);
+  }
+  .cards, .ngrid, .sgrid {
+    gap: 12px;
+  }
+  .card, .pc {
+    padding: 16px;
+  }
+  .card h3, .pc h3 {
+    font-size: 16px;
+    margin: 10px 0 6px;
+  }
+  .card p, .pc p {
+    font-size: 12px;
+  }
+  .tbar span {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+  .pno {
+    font-size: 10px;
+  }
+  .pbody h3 {
+    font-size: 22px;
+  }
+  .pbody > p {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  /* Navbar mobile adjustments for small screens */
+  .links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--color-bg);
+    padding: 16px 16px;
+    border-bottom: 1px solid var(--color-line);
+    align-items: flex-start;
+    display: none;
+  }
+  .links.open {
+    display: flex;
+  }
+  .burger {
+    display: block;
+  }
 }
 
 /* Reduced motion */

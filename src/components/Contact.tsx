@@ -22,6 +22,7 @@ export default function Contact() {
           duration: 0.7,
           stagger: 0.1,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",
@@ -29,8 +30,8 @@ export default function Contact() {
         });
       }
 
-      const links2Elements = document.querySelectorAll(".links2 > *");
-      if (links2Elements.length > 0) {
+      const links2Elements = sectionRef.current?.querySelectorAll(".links2 > *");
+      if (links2Elements && links2Elements.length > 0) {
         gsap.from(links2Elements, {
           opacity: 0,
           y: 20,
@@ -38,6 +39,7 @@ export default function Contact() {
           duration: 0.6,
           delay: 0.3,
           ease: "power3.out",
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 70%",
@@ -58,7 +60,7 @@ export default function Contact() {
           I'm interested in building useful products, working on challenging software,
           and collaborating on interesting ideas. If it ships and matters, I want to hear about it.
         </p>
-        <div className="links2">
+        <div className="link2">
           <Link href="mailto:amitupadhyay878@gmail.com" className="btn btn-primary">
             Email me
           </Link>
@@ -79,6 +81,7 @@ export default function Contact() {
             LinkedIn
           </Link>
         </div>
+        
         <a className="mail" href="mailto:amitupadhyay878@gmail.com">
           amitupadhyay878@gmail.com
         </a>
