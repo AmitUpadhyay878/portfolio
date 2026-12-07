@@ -59,7 +59,7 @@ export default function Contact() {
           and collaborating on interesting ideas. If it ships and matters, I want to hear about it.
         </p>
         <div className="links2">
-          <Link href="mailto:amitupadhyay878@email.com" className="btn btn-primary">
+          <Link href="mailto:amitupadhyay878@gmail.com" className="btn btn-primary">
             Email me
           </Link>
           <Link
@@ -79,8 +79,8 @@ export default function Contact() {
             LinkedIn
           </Link>
         </div>
-        <a className="mail" href="mailto:amitupadhyay878@email.com">
-          amitupadhyay878@email.com
+        <a className="mail" href="mailto:amitupadhyay878@gmail.com">
+          amitupadhyay878@gmail.com
         </a>
       </div>
     </section>
